@@ -1,0 +1,1 @@
+Looks good, go ahead and run exactly that plan. If anything has to change, stop and show me first. When it's streaming, check the RTSP stream yourself, measure FPS and CPU/GPU/NPU utilization, and leave it running. Tell me how to stop it.

@@ -1,0 +1,131 @@
+{
+  "manifestVersion": 1,
+  "servers": [
+    {
+      "id": "dragonwing-docs",
+      "displayName": "Dragonwing Documentation",
+      "transport": "http",
+      "url": "https://dragonwingdocs.qualcomm.com/mcp",
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "macos",
+          "windows"
+        ]
+      },
+      "profiles": [
+        "base"
+      ],
+      "clients": [
+        "claude",
+        "codex",
+        "cursor",
+        "vscode",
+        "omp"
+      ],
+      "installSkill": "dragonwing-mcp-install",
+      "auth": "none",
+      "status": "available"
+    },
+    {
+      "id": "imsdk-docs",
+      "displayName": "Qualcomm IM SDK Documentation",
+      "transport": "http",
+      "url": "https://imsdkdocs.qualcomm.com/mcp",
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "macos",
+          "windows"
+        ]
+      },
+      "profiles": [
+        "base"
+      ],
+      "clients": [
+        "claude",
+        "codex",
+        "cursor",
+        "vscode",
+        "omp"
+      ],
+      "installSkill": "dragonwing-mcp-install",
+      "auth": "none",
+      "status": "available"
+    },
+    {
+      "id": "geniex-docs",
+      "displayName": "Qualcomm AI Hub GenieX Documentation",
+      "transport": "http",
+      "url": "https://geniex.aihub.qualcomm.com/mcp",
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "macos",
+          "windows"
+        ]
+      },
+      "profiles": [
+        "base"
+      ],
+      "clients": [
+        "claude",
+        "codex",
+        "cursor",
+        "vscode",
+        "omp"
+      ],
+      "installSkill": "dragonwing-mcp-install",
+      "auth": "none",
+      "status": "available"
+    },
+    {
+      "id": "qualcomm-ide",
+      "displayName": "QVSCE (Qualcomm VS Code extension)",
+      "transport": "http",
+      "url": "http://127.0.0.1:3100/mcp",
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "macos",
+          "windows"
+        ],
+        "targetOs": [
+          {
+            "os": "qualcomm_linux",
+            "variant": "qualcomm-linux-proprietary"
+          },
+          {
+            "os": "qualcomm_linux",
+            "variant": "qualcomm-linux-open-source"
+          },
+          {
+            "os": "ubuntu",
+            "variant": "canonical-ubuntu-24.04-iot"
+          }
+        ]
+      },
+      "profiles": [
+        "ide"
+      ],
+      "clients": [
+        "claude",
+        "codex",
+        "cursor",
+        "vscode",
+        "omp"
+      ],
+      "installSkill": "dragonwing-mcp-install",
+      "requires": {
+        "vscodeExtension": "qvsce",
+        "settings": [
+          "qvsce.mcpServer.enabled",
+          "qvsce.mcpServer.port"
+        ]
+      },
+      "auth": "none",
+      "status": "available",
+      "notes": "Runs inside VS Code: it answers only while VS Code is open with the QVSCE extension and its MCP server enabled (default port 3100). Flash, build and deploy tools need a Linux host or VS Code connected to WSL. Overlay and CamX tools work on Qualcomm Linux boards only."
+    }
+  ]
+}

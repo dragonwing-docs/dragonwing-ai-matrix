@@ -1,0 +1,6 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+interface:
+  display_name: "Export for Hexagon NPU"
+  short_description: "Export, quantize, compile and benchmark a model on the Qualcomm Hexagon NPU (HTP)"
+  default_prompt: "Use $dragonwing-export-for-hexagon-npu to check my model fits the board, export it to static ONNX, pick a compile route, quantize it, get it running on the HTP, and close with an accuracy status (local parity plus board/AI Hub HTP accuracy when available)"

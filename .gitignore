@@ -1,0 +1,7 @@
+*.tar.gz
+.dragonwing-cache/
+__pycache__/
+*.whl
+internal/
+docs-testing/
+.DS_Store

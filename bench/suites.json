@@ -1,0 +1,18 @@
+{
+  "suites": [
+    {"id": "base", "profiles": ["base"],
+     "summary": "The baseline every profile includes: picking and installing a profile, MCP servers, contributing."},
+    {"id": "ubuntu", "profiles": ["ubuntu"], "allowTools": ["WebFetch"],
+     "summary": "Canonical Ubuntu after flashing: the required-packages setup, Server vs Desktop, missing Qualcomm packages; production images, overlays and BSP updates."},
+    {"id": "qualcomm-linux", "profiles": ["qualcomm-linux"],
+     "summary": "Qualcomm Linux: prebuilt download, Yocto and kernel builds, QDL flash, boot validation, CI."},
+    {"id": "debian", "profiles": ["debian"],
+     "summary": "Debian images from qcom-deb-images: debos build, QDL / SD card / QEMU boot."},
+    {"id": "imsdk", "profiles": ["imsdk"], "allowTools": ["Write"],
+     "summary": "QIM SDK multimedia and AI apps: GStreamer, Python, C++, deploy."},
+    {"id": "ml", "profiles": ["ml"],
+     "summary": "Model export, quantization and compilation for the Hexagon NPU: the LLM fit gate, QAIRT failure modes, on-device benchmarking."},
+    {"id": "everything", "profiles": ["qualcomm-linux", "debian", "imsdk"],
+     "summary": "Every board-side skill installed at once, to catch skills that steal each other's prompts."}
+  ]
+}

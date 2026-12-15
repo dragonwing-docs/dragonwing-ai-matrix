@@ -1,0 +1,1037 @@
+{
+  "name": "dragonwing-ai-matrix",
+  "owner": {
+    "name": "Qualcomm Dragonwing"
+  },
+  "description": "Agent skills and MCP servers that help your coding agent build, flash and develop on Qualcomm Dragonwing boards, from whatever OS you work on.",
+  "plugins": [
+    {
+      "name": "dragonwing-export-for-hexagon-npu",
+      "displayName": "Export for Hexagon NPU",
+      "description": "Export, quantize, compile, run and benchmark a model on the Qualcomm Hexagon NPU (HTP): check an LLM fits the board first, export to static ONNX, compile with local QAIRT, AI Hub or ONNX Runtime's QNN EP, profile on the board, and close with an accuracy status",
+      "source": "./",
+      "category": "ml",
+      "tags": [
+        "ml",
+        "qairt",
+        "quantization",
+        "hexagon",
+        "npu",
+        "onnx"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "ubuntu",
+              "variant": "canonical-ubuntu-24.04-iot"
+            }
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "ml"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-export-for-hexagon-npu"
+      ]
+    },
+    {
+      "name": "dragonwing-hub-contribute",
+      "displayName": "Route Dragonwing skill contributions",
+      "description": "Turn your fix to an installed skill into a DCO-signed commit for the repository the skill comes from",
+      "source": "./",
+      "category": "hub",
+      "tags": [
+        "dragonwing",
+        "hub"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "base"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-hub-contribute"
+      ]
+    },
+    {
+      "name": "dragonwing-hub-install",
+      "displayName": "Install Dragonwing hub profiles",
+      "description": "Pick the right profile for your board OS, host OS and goal, then install it into the agents you use",
+      "source": "./",
+      "category": "hub",
+      "tags": [
+        "dragonwing",
+        "hub"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "base"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-hub-install"
+      ]
+    },
+    {
+      "name": "dragonwing-mcp-install",
+      "displayName": "Install Dragonwing MCP servers",
+      "description": "Add a cataloged Dragonwing MCP server to Claude, Codex, Cursor, VS Code, omp or a project config",
+      "source": "./",
+      "category": "hub",
+      "tags": [
+        "dragonwing",
+        "hub"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "base"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-mcp-install"
+      ]
+    },
+    {
+      "name": "dragonwing-ubuntu-board-setup",
+      "displayName": "Set up an Ubuntu board",
+      "description": "After flashing Canonical Ubuntu on an IQ-9075 or IQ-8275 EVK, fetch install_ppa_pkgs.sh unmodified from the Dragonwing docs page \"Install Required Software Packages\", run it on the board over SSH to install the Qualcomm AI, multimedia and display packages for its Server or Desktop image, then verify after the reboot",
+      "source": "./",
+      "category": "board",
+      "tags": [
+        "ubuntu",
+        "setup",
+        "packages",
+        "ppa"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "devkits": [
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "ubuntu",
+              "variant": "canonical-ubuntu-24.04-iot"
+            }
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "ubuntu"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-ubuntu-board-setup"
+      ]
+    },
+    {
+      "name": "dragonwing-ubuntu-production-image",
+      "displayName": "Build a production Ubuntu image",
+      "description": "Going to production on Canonical Ubuntu: customize the docs' prebuilt IQ-9075 or IQ-8275 image in a chroot with the required Qualcomm packages and your application, enable UART/I2C/SPI with device tree overlays that survive kernel updates, reset per-device identity, rebuild dtb.bin and mass-flash with QDL; plus how BSP updates reach Ubuntu boards and how to control them in a fleet",
+      "source": "./",
+      "category": "board",
+      "tags": [
+        "ubuntu",
+        "production",
+        "production-image",
+        "golden-image",
+        "chroot",
+        "device-tree",
+        "bsp-updates"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "devkits": [
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "ubuntu",
+              "variant": "canonical-ubuntu-24.04-iot"
+            }
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "ubuntu"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-ubuntu-production-image"
+      ]
+    },
+    {
+      "name": "qcom-boot-validate",
+      "displayName": "Validate Board Boot (serial)",
+      "description": "Validate that a board boots to a working login shell over the serial console",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-boot-validate",
+        "ref": "main"
+      },
+      "category": "hardware",
+      "tags": [
+        "boot",
+        "validation",
+        "serial",
+        "console",
+        "uart",
+        "login",
+        "systemd"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-open-source"
+            }
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux",
+          "board-bringup"
+        ]
+      }
+    },
+    {
+      "name": "qcom-deb-build-image",
+      "displayName": "Build a Debian Image (qcom-deb-images)",
+      "description": "Build a Qualcomm Linux Debian (trixie) image from qcom-deb-images with debos",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-deb-build-image",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "debian",
+        "trixie",
+        "debos",
+        "qcom-deb-images",
+        "rootfs",
+        "disk-image",
+        "ufs",
+        "sdcard",
+        "kernel-deb",
+        "u-boot"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "debian"
+        ]
+      }
+    },
+    {
+      "name": "qcom-deb-flash-boot",
+      "displayName": "Flash or Boot a Debian Image",
+      "description": "Flash a Qualcomm Linux Debian image over EDL/QDL, write an SD card, or boot it under QEMU",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-deb-flash-boot",
+        "ref": "main"
+      },
+      "category": "hardware",
+      "tags": [
+        "debian",
+        "flashing",
+        "edl",
+        "qdl",
+        "firehose",
+        "ufs",
+        "emmc",
+        "sdcard",
+        "qemu",
+        "qcom-deb-images"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "debian"
+        ]
+      }
+    },
+    {
+      "name": "qcom-device-info",
+      "displayName": "Device Info",
+      "description": "Identify a booted Qualcomm Linux target: SoC/board/OS, firmware versions and build provenance",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-device-info",
+        "ref": "main"
+      },
+      "category": "general",
+      "tags": [
+        "device-info",
+        "soc",
+        "board",
+        "os-release",
+        "build-id",
+        "kernel",
+        "baseline",
+        "buildinfo",
+        "socinfo",
+        "firmware",
+        "provenance",
+        "release-identification",
+        "support-report"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-open-source"
+            }
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux",
+          "board-bringup"
+        ]
+      }
+    },
+    {
+      "name": "qcom-flash-qdl",
+      "displayName": "Flash a Board over EDL (QDL)",
+      "description": "Flash a board in EDL mode with the QDL tool",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-flash-qdl",
+        "ref": "main"
+      },
+      "category": "hardware",
+      "tags": [
+        "flashing",
+        "edl",
+        "qdl",
+        "qcomflash",
+        "usb",
+        "firehose",
+        "ufs",
+        "emmc"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-core-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-open-source"
+            }
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux",
+          "board-bringup"
+        ]
+      }
+    },
+    {
+      "name": "qcom-kernel-platform-backport",
+      "displayName": "Backport Platform Enablement to the LTS Kernel",
+      "description": "Backport upstream board/platform enablement into the qualcomm-linux LTS kernel branch, with local and hardware validation",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-kernel-platform-backport",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "kernel",
+        "backport",
+        "lts",
+        "qcom-6.18.y",
+        "devicetree",
+        "dtbs-check",
+        "checkpatch",
+        "cherry-pick",
+        "board-enablement"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-kernel-qcom-next-build",
+      "displayName": "Build the qcom-next Kernel",
+      "description": "Cross-build the qcom-next kernel standalone (defconfig + qcom.config fragments)",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-kernel-qcom-next-build",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "kernel",
+        "qcom-next",
+        "cross-compile",
+        "arm64",
+        "defconfig",
+        "qcom.config",
+        "dtbs"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-lava-log",
+      "displayName": "Fetch and Analyze LAVA Logs",
+      "description": "Fetch and analyze LAVA test job logs, results, and definitions via the LAVA REST API",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-lava-log",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "lava",
+        "logs",
+        "test",
+        "rest-api",
+        "ci",
+        "debugging",
+        "foundries"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-skills-contribute",
+      "displayName": "Contribute a Skill Upstream",
+      "description": "Turn local edits to an installed skill from this catalog into a DCO-signed topic-branch commit and, on request, the upstream pull request",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-skills-contribute",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "contribution",
+        "git",
+        "dco",
+        "pull-request",
+        "catalog",
+        "upstream"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-yocto-build-image",
+      "displayName": "Build a Yocto Image (meta-qcom)",
+      "description": "Build Qualcomm Linux images from meta-qcom with kas-container",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-yocto-build-image",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "yocto",
+        "meta-qcom",
+        "kas",
+        "kas-container",
+        "bitbake",
+        "image",
+        "qcomflash"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-yocto-download-prebuilt",
+      "displayName": "Download Prebuilt Images (QLI)",
+      "description": "Download prebuilt Qualcomm Linux (QLI) flashable images from the public CodeLinaro archive",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-yocto-download-prebuilt",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "prebuilt",
+        "qli",
+        "codelinaro",
+        "flashable",
+        "download",
+        "images",
+        "yocto"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos"
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-core-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-open-source"
+            }
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux",
+          "board-bringup"
+        ]
+      }
+    },
+    {
+      "name": "qcom-yocto-lava-ci-report",
+      "displayName": "LAVA and CI Health Report",
+      "description": "Report on CI/CD health for a meta-qcom family layer: sweep a window of LAVA jobs and GitHub Actions runs into an HTML failure report with follow-up suggestions by owner",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-yocto-lava-ci-report",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "lava",
+        "ci",
+        "github-actions",
+        "meta-qcom",
+        "yocto",
+        "test-results",
+        "flaky-tests",
+        "report",
+        "html",
+        "lab"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-yocto-pre-pr-checks",
+      "displayName": "meta-qcom Pre-PR Checks",
+      "description": "Run meta-qcom's CI-parity checks (patchreview, check-layer, oe-selftest) before a PR",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-yocto-pre-pr-checks",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "ci",
+        "pre-pr",
+        "patchreview",
+        "check-layer",
+        "oe-selftest",
+        "yocto",
+        "meta-qcom"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qcom-yocto-update-base-lock",
+      "displayName": "Update meta-qcom base.lock Pins",
+      "description": "Refresh the layer commit pins in meta-qcom's ci/base.lock.yml with a changelog-style commit",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm-linux/qcom-linux-skills.git",
+        "path": "skills/qcom-yocto-update-base-lock",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "meta-qcom",
+        "base.lock",
+        "layers",
+        "pins",
+        "srcrev",
+        "maintenance",
+        "yocto"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux"
+          ]
+        },
+        "source": "qcom-linux-skills",
+        "profiles": [
+          "qualcomm-linux"
+        ]
+      }
+    },
+    {
+      "name": "qimsdk-cpp-app-builder",
+      "displayName": "QIM SDK C++ App Builder",
+      "description": "Build QIM SDK C++ applications and AI or multimedia pipelines using documented SDK APIs.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
+        "path": "skills/qimsdk-cpp-app-builder",
+        "ref": "main"
+      },
+      "category": "multimedia",
+      "tags": [
+        "imsdk",
+        "c++",
+        "cpp-app"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "windows"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary",
+              "minVersion": "qli-2.0"
+            }
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs6490-rb3gen2-vision-lite-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "sdks": [
+            {
+              "id": "QIMPSDK ARMv8a",
+              "minVersion": "qli-2.0"
+            }
+          ]
+        },
+        "source": "imsdk-skills",
+        "profiles": [
+          "imsdk"
+        ]
+      }
+    },
+    {
+      "name": "qimsdk-deploy",
+      "displayName": "QIM SDK Deploy",
+      "description": "Deploy, build, run, and retrieve QIM SDK GStreamer C apps, gst-launch pipelines, QIM SDK C++ apps, and Python qimsdk apps on Qualcomm Linux devices, and cross-compile and install qtimlpostprocess post-process modules. Six modes: A (gst-launch, push and run, no build), B (Ubuntu on-device build), C (host build of a gstreamer-app-builder C sample app), P (Python qimsdk app, push and run), D (host build of a cpp-app-builder C++ app against the Yocto SDK), and M (cross-compile a post-process module for aarch64, install it over SSH and verify it registers in qtimlpostprocess). Returns a structured result for eval scoring.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
+        "path": "skills/qimsdk-deploy",
+        "ref": "main"
+      },
+      "category": "general",
+      "tags": [
+        "imsdk",
+        "deploy"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs6490-rb3gen2-vision-lite-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "ubuntu",
+              "variant": "canonical-ubuntu-24.04-iot"
+            }
+          ]
+        },
+        "source": "imsdk-skills",
+        "profiles": [
+          "imsdk"
+        ]
+      }
+    },
+    {
+      "name": "qimsdk-gstreamer-app-builder",
+      "displayName": "QIM SDK GStreamer App Builder",
+      "description": "Build, debug, and package QIM SDK GStreamer native pipelines and C applications for AI and multimedia workflows.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
+        "path": "skills/qimsdk-gstreamer-app-builder",
+        "ref": "main"
+      },
+      "category": "multimedia",
+      "tags": [
+        "imsdk",
+        "gstreamer",
+        "gst-launch"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "windows"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary",
+              "minVersion": "qli-2.0-rc2"
+            }
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs6490-rb3gen2-vision-lite-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "sdks": [
+            {
+              "id": "QIMPSDK ARMv8a",
+              "minVersion": "qli-2.0-rc2"
+            }
+          ]
+        },
+        "source": "imsdk-skills",
+        "profiles": [
+          "imsdk"
+        ]
+      }
+    },
+    {
+      "name": "qimsdk-python-app-builder",
+      "displayName": "QIM SDK Python App Builder",
+      "description": "Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
+        "path": "skills/qimsdk-python-app-builder",
+        "ref": "main"
+      },
+      "category": "multimedia",
+      "tags": [
+        "imsdk",
+        "python"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "windows"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary",
+              "minVersion": "qli-2.0"
+            }
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs6490-rb3gen2-vision-lite-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "sdks": [
+            {
+              "id": "QIMPSDK ARMv8a",
+              "minVersion": "qli-2.0"
+            }
+          ]
+        },
+        "source": "imsdk-skills",
+        "profiles": [
+          "imsdk"
+        ]
+      }
+    },
+    {
+      "name": "dragonwing-docs-mcp",
+      "displayName": "Dragonwing Documentation",
+      "description": "Connect your agent to the Dragonwing Documentation MCP server.",
+      "source": "./.claude-plugin",
+      "mcpServers": {
+        "dragonwing-docs": {
+          "type": "http",
+          "url": "https://dragonwingdocs.qualcomm.com/mcp"
+        }
+      },
+      "defaultEnabled": true,
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "dragonwing-docs"
+      }
+    },
+    {
+      "name": "geniex-docs-mcp",
+      "displayName": "Qualcomm AI Hub GenieX Documentation",
+      "description": "Connect your agent to the Qualcomm AI Hub GenieX Documentation MCP server.",
+      "source": "./.claude-plugin",
+      "mcpServers": {
+        "geniex-docs": {
+          "type": "http",
+          "url": "https://geniex.aihub.qualcomm.com/mcp"
+        }
+      },
+      "defaultEnabled": true,
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "geniex-docs"
+      }
+    },
+    {
+      "name": "imsdk-docs-mcp",
+      "displayName": "Qualcomm IM SDK Documentation",
+      "description": "Connect your agent to the Qualcomm IM SDK Documentation MCP server.",
+      "source": "./.claude-plugin",
+      "mcpServers": {
+        "imsdk-docs": {
+          "type": "http",
+          "url": "https://imsdkdocs.qualcomm.com/mcp"
+        }
+      },
+      "defaultEnabled": true,
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "imsdk-docs"
+      }
+    },
+    {
+      "name": "qualcomm-ide-mcp",
+      "displayName": "QVSCE (Qualcomm VS Code extension)",
+      "description": "Connect your agent to the QVSCE (Qualcomm VS Code extension) MCP server.",
+      "source": "./.claude-plugin",
+      "mcpServers": {
+        "qualcomm-ide": {
+          "type": "http",
+          "url": "http://127.0.0.1:3100/mcp"
+        }
+      },
+      "defaultEnabled": false,
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary"
+            },
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-open-source"
+            },
+            {
+              "os": "ubuntu",
+              "variant": "canonical-ubuntu-24.04-iot"
+            }
+          ]
+        },
+        "source": "qualcomm-ide"
+      }
+    }
+  ]
+}

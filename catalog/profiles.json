@@ -1,0 +1,261 @@
+{
+  "manifestVersion": 1,
+  "profiles": [
+    {
+      "id": "base",
+      "displayName": "Everyone (baseline)",
+      "tagline": "Baseline in every profile: install and update skills, add MCP servers, send fixes upstream",
+      "level": "any",
+      "summary": "The baseline every profile includes: pick and install profiles, add MCP servers to your agent, search the Dragonwing, IM SDK and GenieX documentation, and send fixes to a skill back to its repository.",
+      "targets": [
+        "host-only"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "supported",
+        "windows": "supported"
+      },
+      "goals": [
+        "Ask an agent questions about the Dragonwing, IM SDK or GenieX documentation",
+        "Install, update or switch Dragonwing skills in the agents you use",
+        "Send a fix to a skill back to the repository it comes from"
+      ],
+      "notFor": "Board-specific build, flash or bring-up work — add a device profile for that.",
+      "include": [],
+      "skills": [
+        "dragonwing-hub-install",
+        "dragonwing-hub-contribute",
+        "dragonwing-mcp-install"
+      ],
+      "mcpServers": [
+        "dragonwing-docs",
+        "imsdk-docs",
+        "geniex-docs"
+      ]
+    },
+    {
+      "id": "ubuntu",
+      "displayName": "Canonical Ubuntu (good starting point)",
+      "tagline": "Canonical Ubuntu: set the board up after flashing, then build a production image. Add QRAFT for flashing",
+      "level": "any",
+      "summary": "Run Canonical Ubuntu 24.04 IoT on the board. Prebuilt images, no Yocto, and you compile and test directly on the device with familiar apt tooling. A good starting point: the fastest way from an unboxed EVK to a working system, and one you can build a product on, with Ubuntu Pro for long-term security maintenance. After flashing, this profile sets the board up for AI and multimedia development by installing the required Qualcomm packages for the Server or Desktop image. When the app is ready, it builds a production image from Canonical's prebuilt one, with the packages, your app and any interface overlays baked in, for flashing many boards, and explains how BSP updates reach Ubuntu boards. The Ubuntu flashing skills ship with QRAFT.",
+      "targets": [
+        "ubuntu-24.04-iot"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "supported",
+        "windows": "supported"
+      },
+      "goals": [
+        "Get a board booting a usable Linux in an afternoon",
+        "Install the Qualcomm AI, multimedia and display packages a freshly flashed board needs",
+        "Build and test application code on the device itself",
+        "Use apt, standard toolchains and desktop-class tooling",
+        "Ship a product as applications and packages on a standard Ubuntu image",
+        "Build one production image with the OS, Qualcomm packages and your app, and flash it onto many boards",
+        "Plan BSP updates for a fleet: rebuild the image or update boards with apt"
+      ],
+      "notFor": "Building the OS from source, kernel configuration or driver patches — use the qualcomm-linux profile. Customizing Canonical's prebuilt image is covered here.",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "dragonwing-ubuntu-board-setup",
+        "dragonwing-ubuntu-production-image"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "qualcomm-linux",
+      "displayName": "Qualcomm Linux (Yocto / BSP)",
+      "tagline": "Build your own image: Yocto/meta-qcom, kernel, flashing, boot checks, CI triage, upstream checks",
+      "level": "expert",
+      "summary": "Build your own Qualcomm Linux (QLI) image: Yocto/meta-qcom image builds, kernel work, EDL flashing, boot validation, LAVA triage and upstream pre-PR checks.",
+      "targets": [
+        "qualcomm-linux"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "wsl2"
+      },
+      "goals": [
+        "Build Qualcomm Linux images from meta-qcom",
+        "Customize the kernel, devicetree or BSP layers",
+        "Flash, validate and triage boards in a repeatable pipeline",
+        "Prepare changes for upstream review"
+      ],
+      "notFor": "A first look at the hardware — start with the ubuntu profile, which needs no build host.",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "qcom-device-info",
+        "qcom-yocto-build-image",
+        "qcom-yocto-download-prebuilt",
+        "qcom-flash-qdl",
+        "qcom-boot-validate",
+        "qcom-kernel-qcom-next-build",
+        "qcom-yocto-pre-pr-checks",
+        "qcom-lava-log",
+        "qcom-yocto-update-base-lock",
+        "qcom-skills-contribute",
+        "qcom-kernel-platform-backport",
+        "qcom-yocto-lava-ci-report"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "board-bringup",
+      "displayName": "Board bring-up only",
+      "tagline": "Download a prebuilt Qualcomm Linux image, flash it, confirm it boots",
+      "level": "intermediate",
+      "summary": "The shared subset of the Qualcomm Linux path for people who only need to get a board up: download a prebuilt image, flash it, confirm it boots, identify what is running. No Yocto build host required.",
+      "targets": [
+        "qualcomm-linux"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "wsl2"
+      },
+      "goals": [
+        "Flash a prebuilt Qualcomm Linux image onto a board",
+        "Confirm the board boots to a login shell",
+        "Identify the SoC, board and image a target is running"
+      ],
+      "notFor": "Building or modifying images — that is the qualcomm-linux profile.",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "qcom-yocto-download-prebuilt",
+        "qcom-flash-qdl",
+        "qcom-boot-validate",
+        "qcom-device-info"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "debian",
+      "displayName": "Debian on device",
+      "tagline": "Build a Debian image with debos, flash it and boot it",
+      "level": "intermediate",
+      "summary": "Build a Debian (trixie) image for the board with debos from qcom-deb-images, flash it with QDL or an SD card, and boot it. Plain Debian userspace with apt on the device; the image build needs a Linux host and tens of GB of disk.",
+      "targets": [
+        "debian"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "wsl2"
+      },
+      "goals": [
+        "Build a Debian image for a Qualcomm board with debos",
+        "Flash it over EDL with QDL, or write an SD card",
+        "Boot to a login shell and work with apt on the device"
+      ],
+      "notFor": "Yocto images or BSP work — use the qualcomm-linux profile. Canonical Ubuntu images are the ubuntu profile.",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "qcom-deb-build-image",
+        "qcom-deb-flash-boot"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "imsdk",
+      "displayName": "Multimedia / IM SDK applications",
+      "tagline": "Camera, video and AI apps with GStreamer and the Qualcomm IM SDK",
+      "level": "intermediate",
+      "summary": "Build camera, video and AI multimedia applications with GStreamer and the Qualcomm Intelligent Multimedia SDK on top of an already-running board.",
+      "targets": [
+        "qualcomm-linux",
+        "ubuntu-24.04-iot"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "supported"
+      },
+      "goals": [
+        "Develop GStreamer camera or streaming applications",
+        "Build, run and deploy Python and C++ apps with the IM SDK"
+      ],
+      "notFor": "Flashing or image builds — install a device profile alongside this one.",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "qimsdk-cpp-app-builder",
+        "qimsdk-gstreamer-app-builder",
+        "qimsdk-python-app-builder",
+        "qimsdk-deploy"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "ml",
+      "displayName": "AI/ML model onboarding",
+      "tagline": "Take models to the board: export, quantize, compile and benchmark on the Hexagon NPU",
+      "level": "intermediate",
+      "summary": "Take models to a Dragonwing device: check an LLM fits the board, export to static ONNX, quantize and compile for the Hexagon NPU with QAIRT, AI Hub or ONNX Runtime's QNN EP, then run, profile and close with an accuracy check. The documentation servers in the base profile cover the AI runtime and GenieX.",
+      "targets": [
+        "qualcomm-linux",
+        "ubuntu-24.04-iot"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "limited"
+      },
+      "goals": [
+        "Get a Hugging Face, PyTorch or ONNX model running on the Hexagon NPU",
+        "Check that an LLM fits the board before building it",
+        "Benchmark a compiled model and prove its accuracy on the device",
+        "Search runtime and quantization documentation from an agent"
+      ],
+      "notFor": "Board bring-up, or building camera/video apps around a model (use imsdk).",
+      "include": [
+        "base"
+      ],
+      "skills": [
+        "dragonwing-export-for-hexagon-npu"
+      ],
+      "mcpServers": []
+    },
+    {
+      "id": "ide",
+      "displayName": "QVSCE tools (add-on)",
+      "tagline": "QVSCE tools for your agent: flash, build and deploy in one call each",
+      "level": "any",
+      "summary": "Connect your agent to the MCP server in QVSCE, Qualcomm's VS Code extension. The agent gets tools that act directly on your board, SDKs and models: flash an image, build, deploy and run a project, download an SDK, compile and profile a model. One tool call replaces a procedure the agent would otherwise read and run step by step. Add it next to any board profile.",
+      "targets": [
+        "qualcomm-linux",
+        "ubuntu-24.04-iot"
+      ],
+      "hostSupport": {
+        "linux": "primary",
+        "macos": "limited",
+        "windows": "wsl2"
+      },
+      "goals": [
+        "Let your agent flash, connect and manage boards with one tool call per action",
+        "Build, deploy and run projects on the board from your agent",
+        "Download SDKs and OS images, and compile and profile AI models on Qualcomm AI Hub",
+        "Spend fewer tokens on device work than reading and running skills step by step"
+      ],
+      "notFor": "Yocto, kernel and upstream review work: QVSCE has no tools for those, so use the qualcomm-linux profile's skills. Overlay and CamX tools need a Qualcomm Linux board.",
+      "include": [
+        "base"
+      ],
+      "skills": [],
+      "mcpServers": [
+        "qualcomm-ide"
+      ]
+    }
+  ]
+}

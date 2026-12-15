@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dragonwing-ai-matrix mcp registry",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "servers"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "transport": {
+            "enum": [
+              "http",
+              "stdio",
+              "sse"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "discoveryFile": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "compatibility": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "hostOs": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "linux",
+                    "macos",
+                    "windows"
+                  ]
+                }
+              },
+              "targetOs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "os": {
+                      "type": "string"
+                    },
+                    "variant": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "os"
+                  ]
+                }
+              },
+              "devkits": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "profiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "clients": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "installSkill": {
+            "type": "string"
+          },
+          "requires": {
+            "type": "object"
+          },
+          "auth": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "transport",
+          "url",
+          "compatibility"
+        ]
+      }
+    }
+  }
+}

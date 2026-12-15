@@ -1,0 +1,4 @@
+---
+type: regex
+---
+qcom\.config

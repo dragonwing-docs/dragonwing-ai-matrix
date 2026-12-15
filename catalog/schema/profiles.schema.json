@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dragonwing-ai-matrix profiles",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "profiles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Profile ID. 'all' is reserved: on the command line it means every profile (QDH059)."
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "tagline": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "One line for the README profile table: what the profile is for."
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "level": {
+            "enum": [
+              "beginner",
+              "intermediate",
+              "expert",
+              "any"
+            ]
+          },
+          "targets": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ubuntu-24.04-iot",
+                "qualcomm-linux",
+                "debian",
+                "host-only"
+              ]
+            }
+          },
+          "hostSupport": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "linux",
+              "macos",
+              "windows"
+            ],
+            "properties": {
+              "linux": {
+                "enum": [
+                  "primary",
+                  "supported",
+                  "limited",
+                  "wsl2",
+                  "unsupported"
+                ]
+              },
+              "macos": {
+                "enum": [
+                  "primary",
+                  "supported",
+                  "limited",
+                  "wsl2",
+                  "unsupported"
+                ]
+              },
+              "windows": {
+                "enum": [
+                  "primary",
+                  "supported",
+                  "limited",
+                  "wsl2",
+                  "unsupported"
+                ]
+              }
+            }
+          },
+          "goals": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "notFor": {
+            "type": "string"
+          },
+          "emptyReason": {
+            "type": "string",
+            "description": "Why a profile that claims a board OS adds no skills or servers, and where those workflows live."
+          },
+          "include": {
+            "type": "array",
+            "description": "Inherited profiles (no cycles). Every profile except base must reach base (QDH058).",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mcpServers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "summary",
+          "level",
+          "targets",
+          "hostSupport",
+          "goals"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dragonwing-ai-matrix sources",
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifestVersion": {
+      "const": 1
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "team": {
+            "type": "string"
+          },
+          "host": {
+            "type": "string"
+          },
+          "repo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "visibility": {
+            "enum": [
+              "public",
+              "internal",
+              "unknown"
+            ]
+          },
+          "defaultBranch": {
+            "type": "string"
+          },
+          "skillsRoot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "catalogFile": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contributeSkill": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "license": {
+            "type": "string"
+          },
+          "homepage": {
+            "type": "string"
+          },
+          "notes": {
+            "type": "string"
+          },
+          "publicNote": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "placeholder"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "displayName",
+          "team",
+          "host",
+          "visibility",
+          "defaultBranch"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+# Refuse to publish maintainer-only content to a repository that is not access-restricted.
+# Enable with: git config core.hooksPath hooks
+#
+# Bypass for a reviewed, deliberate publication: git push --no-verify
+set -euo pipefail
+REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+REMOTE_NAME="${1:-origin}"
+REMOTE_URL="${2:-}"
+if [ -n "$REMOTE_URL" ]; then
+  exec python3 "$REPO_DIR/tools/check-publish.py" --url "$REMOTE_URL"
+fi
+exec python3 "$REPO_DIR/tools/check-publish.py" --remote "$REMOTE_NAME"

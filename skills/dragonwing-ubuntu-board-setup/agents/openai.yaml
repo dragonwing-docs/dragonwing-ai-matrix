@@ -1,0 +1,6 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+interface:
+  display_name: "Set up an Ubuntu board"
+  short_description: "Run the Dragonwing docs' install_ppa_pkgs.sh on an IQ-9075 / IQ-8275 EVK running Ubuntu 24.04"
+  default_prompt: "Use $dragonwing-ubuntu-board-setup to fetch install_ppa_pkgs.sh from the Dragonwing docs, run it unmodified on my freshly flashed board over SSH, and verify the packages after it reboots"

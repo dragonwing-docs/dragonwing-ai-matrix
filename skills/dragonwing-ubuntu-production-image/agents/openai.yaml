@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build a production Ubuntu image"
+  short_description: "Customize Canonical's Ubuntu image in a chroot with the Qualcomm packages and your app, then mass-flash IQ-9075 / IQ-8275 EVKs with QDL"
+  default_prompt: "Use $dragonwing-ubuntu-production-image to build a production image from the docs' Ubuntu flash bundle with the required Qualcomm packages and my app, enable the interfaces it needs, and flash and verify one board"

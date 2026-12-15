@@ -1,0 +1,1 @@
+I need the face-detection tensor decoding and NMS on the GPU too, not just preprocessing or drawing the boxes, and I haven't agreed to a CPU fallback. Can the installed stack do that? Don't start anything until we've sorted this out.

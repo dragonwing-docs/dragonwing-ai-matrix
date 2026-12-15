@@ -1,0 +1,49 @@
+{
+  "manifestVersion": 1,
+  "sources": [
+    {
+      "id": "qcom-linux-skills",
+      "displayName": "Qualcomm Linux Skills",
+      "team": "qualcomm-linux",
+      "host": "github.com",
+      "repo": "qualcomm-linux/qcom-linux-skills",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "skillsRoot": "skills",
+      "catalogFile": "skills.json",
+      "contributeSkill": "qcom-skills-contribute",
+      "license": "BSD-3-Clause-Clear",
+      "homepage": "https://github.com/qualcomm-linux/qcom-linux-skills"
+    },
+    {
+      "id": "hub",
+      "displayName": "dragonwing-ai-matrix (this repo)",
+      "team": "dragonwing",
+      "host": "github.com",
+      "repo": "dragonwing-docs/dragonwing-ai-matrix",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "skillsRoot": "skills",
+      "catalogFile": "catalog/catalog.json",
+      "contributeSkill": "dragonwing-hub-contribute",
+      "license": "BSD-3-Clause-Clear",
+      "homepage": "https://github.com/dragonwing-docs/dragonwing-ai-matrix"
+    },
+    {
+      "id": "imsdk-skills",
+      "displayName": "QIM SDK Agentic Skills",
+      "team": "imsdk",
+      "host": "github.com",
+      "repo": "qualcomm/qimsdk-agentic-skills",
+      "visibility": "public",
+      "defaultBranch": "main",
+      "skillsRoot": "skills",
+      "catalogFile": "skills.json",
+      "contributeSkill": null,
+      "license": "BSD-3-Clause-Clear",
+      "homepage": "https://github.com/qualcomm/qimsdk-agentic-skills",
+      "notes": "Published at github.com/qualcomm/qimsdk-agentic-skills. v1.1.0 (2026-11-01) ships skills.json, but it lists only the three app builders, so all four skills (including qimsdk-deploy) are still cataloged individually in catalog/catalog.json. Compatibility mirrors upstream skills.json. install.sh clones it like any other github.com source (no auth needed).",
+      "publicNote": "Published at github.com/qualcomm/qimsdk-agentic-skills (public, BSD-3-Clause-Clear, v1.1.0). Its four skills are exposed through the `imsdk` profile alongside the `imsdk-docs` MCP server."
+    }
+  ]
+}

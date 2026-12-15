@@ -1,0 +1,10 @@
+# CI metadata is never part of source or release tarballs.
+.github/ export-ignore
+
+# LF everywhere, whatever core.autocrlf says: Git Bash cannot run install.sh or the skill scripts
+# with CRLF line endings ($'\r': command not found).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.zip binary

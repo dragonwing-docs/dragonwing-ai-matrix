@@ -1,0 +1,30 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+name: pr-status
+"on":
+  schedule:
+    - cron: '0 8 * * *'
+  workflow_dispatch: {}
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Keeps the checkout credentials: the last step pushes STATUS.md with them.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0 # zizmor: ignore[artipacked]
+      - run: python3 tools/pr-status.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      # Plain git rather than a commit action: the org allows only selected third-party actions.
+      # A change to the Generated: line alone is not worth a commit.
+      - name: Commit STATUS.md if a PR changed
+        run: |
+          if git diff --quiet -I '^Generated: ' -- STATUS.md; then
+            echo "STATUS.md: no PR changes"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -s -m "status: refresh cross-repo PRs" -- STATUS.md
+          git push
