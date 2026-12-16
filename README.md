@@ -2,7 +2,7 @@
 
 **Agent skills and MCP servers that help your coding agent build, flash and develop on Qualcomm Dragonwing boards, from whatever OS you work on.**
 
-24 skills from 3 repositories · 4 MCP servers · 8 ready-made profiles
+25 skills from 3 repositories · 4 MCP servers · 8 ready-made profiles
 
 Made for developers and small teams building on Qualcomm hardware. Pick a profile for the OS your board runs, and one command links the matching skills into the agent you already use: Claude Code, Codex, Cursor or omp. Skills come straight from the Qualcomm repositories that maintain them, so re-running the installer brings you the latest fixes. It works alongside QVSCE and QRAFT.
 
@@ -57,11 +57,11 @@ Ubuntu, Qualcomm Linux or Debian? Compare them in [`docs/board-os.md`](docs/boar
 
 ## Choose a profile
 
-Every profile includes the `base` profile: 3 skills plus the [documentation servers](#mcp-servers). To combine profiles, list them in one run, for example `./install.sh --profile ubuntu ml` or `--profile ubuntu,ml`; shared skills are linked once. `./install.sh --profile all` installs every profile.
+Every profile includes the `base` profile: 4 skills plus the [documentation servers](#mcp-servers). To combine profiles, list them in one run, for example `./install.sh --profile ubuntu ml` or `--profile ubuntu,ml`; shared skills are linked once. `./install.sh --profile all` installs every profile.
 
 | Profile | What it's for | Board OS | Skills added | Install |
 |---|---|---|---:|---|
-| [`base`](docs/profiles.md#base) | Baseline in every profile: install and update skills, add MCP servers, send fixes upstream | no board required | 3 | `./install.sh --profile base` |
+| [`base`](docs/profiles.md#base) | Baseline in every profile: install and update skills, add MCP servers, get help, report bugs and send fixes upstream | no board required | 4 | `./install.sh --profile base` |
 | [`ubuntu`](docs/profiles.md#ubuntu) | Canonical Ubuntu: set the board up after flashing, then build a production image. Add QRAFT for flashing | Canonical Ubuntu 24.04 IoT | 2 | `./install.sh --profile ubuntu` |
 | [`qualcomm-linux`](docs/profiles.md#qualcomm-linux) | Build your own image: Yocto/meta-qcom, kernel, flashing, boot checks, CI triage, upstream checks | Qualcomm Linux (QLI) | 12 | `./install.sh --profile qualcomm-linux` |
 | [`board-bringup`](docs/profiles.md#board-bringup) | Download a prebuilt Qualcomm Linux image, flash it, confirm it boots | Qualcomm Linux (QLI) | 4 | `./install.sh --profile board-bringup` |
@@ -96,11 +96,12 @@ What the board runs never filters the install, because one machine manages many 
 ## Skills catalog
 
 <details>
-<summary><strong>dragonwing-ai-matrix (this repo)</strong> (6 skills)</summary>
+<summary><strong>dragonwing-ai-matrix (this repo)</strong> (7 skills)</summary>
 
 | Skill | What it does | Host OS | Board OS | Profiles |
 |---|---|---|---|---|
 | [`dragonwing-export-for-hexagon-npu`](https://github.com/dragonwing-docs/dragonwing-ai-matrix/tree/main/skills/dragonwing-export-for-hexagon-npu) | Export, quantize, compile, run and benchmark a model on the Qualcomm Hexagon NPU (HTP): check an LLM fits the board first, export to static ONNX, compile wit… | Linux, macOS, Windows | Qualcomm Linux / Ubuntu | `ml` |
+| [`dragonwing-get-help`](https://github.com/dragonwing-docs/dragonwing-ai-matrix/tree/main/skills/dragonwing-get-help) | Find the right docs or forum, point to QRAFT or request a skill the hub doesn't have, and draft a bug report for the repository, project or security team tha… | Linux, macOS, Windows | agnostic | `base` |
 | [`dragonwing-hub-contribute`](https://github.com/dragonwing-docs/dragonwing-ai-matrix/tree/main/skills/dragonwing-hub-contribute) | Turn your fix to an installed skill into a DCO-signed commit for the repository the skill comes from | Linux, macOS, Windows | agnostic | `base` |
 | [`dragonwing-hub-install`](https://github.com/dragonwing-docs/dragonwing-ai-matrix/tree/main/skills/dragonwing-hub-install) | Pick the right profile for your board OS, host OS and goal, then install it into the agents you use | Linux, macOS, Windows | agnostic | `base` |
 | [`dragonwing-mcp-install`](https://github.com/dragonwing-docs/dragonwing-ai-matrix/tree/main/skills/dragonwing-mcp-install) | Add a cataloged Dragonwing MCP server to Claude, Codex, Cursor, VS Code, omp or a project config | Linux, macOS, Windows | agnostic | `base` |

@@ -1,0 +1,6 @@
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+interface:
+  display_name: "Get help and report bugs"
+  short_description: "Find where to ask about Dragonwing skills, boards and SDKs, and draft a bug report for the repository or team that owns the problem"
+  default_prompt: "Use $dragonwing-get-help to work out where this problem belongs and draft the bug report for me"

@@ -4,9 +4,9 @@
     {
       "id": "base",
       "displayName": "Everyone (baseline)",
-      "tagline": "Baseline in every profile: install and update skills, add MCP servers, send fixes upstream",
+      "tagline": "Baseline in every profile: install and update skills, add MCP servers, get help, report bugs and send fixes upstream",
       "level": "any",
-      "summary": "The baseline every profile includes: pick and install profiles, add MCP servers to your agent, search the Dragonwing, IM SDK and GenieX documentation, and send fixes to a skill back to its repository.",
+      "summary": "The baseline every profile includes: pick and install profiles, add MCP servers to your agent, search the Dragonwing, IM SDK and GenieX documentation, find where to get help, report a bug or request a missing skill, and send fixes to a skill back to its repository.",
       "targets": [
         "host-only"
       ],
@@ -18,6 +18,7 @@
       "goals": [
         "Ask an agent questions about the Dragonwing, IM SDK or GenieX documentation",
         "Install, update or switch Dragonwing skills in the agents you use",
+        "Find where to get help, report a bug or request a skill the hub doesn't have",
         "Send a fix to a skill back to the repository it comes from"
       ],
       "notFor": "Board-specific build, flash or bring-up work — add a device profile for that.",
@@ -25,7 +26,8 @@
       "skills": [
         "dragonwing-hub-install",
         "dragonwing-hub-contribute",
-        "dragonwing-mcp-install"
+        "dragonwing-mcp-install",
+        "dragonwing-get-help"
       ],
       "mcpServers": [
         "dragonwing-docs",

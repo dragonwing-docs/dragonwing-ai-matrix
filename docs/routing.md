@@ -7,6 +7,7 @@ A fix to a skill goes to the repository the skill comes from. Changes to the cat
 | Skill | Source | Repository | Contribution route |
 |---|---|---|---|
 | `dragonwing-export-for-hexagon-npu` | `hub` | `dragonwing-docs/dragonwing-ai-matrix` | `dragonwing-hub-contribute` |
+| `dragonwing-get-help` | `hub` | `dragonwing-docs/dragonwing-ai-matrix` | `dragonwing-hub-contribute` |
 | `dragonwing-hub-contribute` | `hub` | `dragonwing-docs/dragonwing-ai-matrix` | `dragonwing-hub-contribute` |
 | `dragonwing-hub-install` | `hub` | `dragonwing-docs/dragonwing-ai-matrix` | `dragonwing-hub-contribute` |
 | `dragonwing-mcp-install` | `hub` | `dragonwing-docs/dragonwing-ai-matrix` | `dragonwing-hub-contribute` |
