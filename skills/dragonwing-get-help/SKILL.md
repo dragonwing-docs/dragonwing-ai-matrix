@@ -144,7 +144,9 @@ Collect, without asking for what you can read yourself:
   happened instead, and the shortest log excerpt showing the failure.
 
 Before showing the draft, remove secrets, tokens, private hostnames, internal URLs, IP addresses,
-usernames and home-directory paths. Then show the user the title and body.
+usernames and home-directory paths. End the body with the line `filed by: dragonwing-get-help`
+so reports that came through this skill can be found. Then show the user the title and body,
+including that line; it is theirs to keep or delete.
 
 File only after the user says yes. If `gh auth status` succeeds, use
 `gh issue create -R <owner/repo> --title <title> --body-file <file>`. Otherwise give them the
