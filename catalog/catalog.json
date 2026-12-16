@@ -450,6 +450,34 @@
       "version": "0.3"
     },
     {
+      "name": "dragonwing-get-help",
+      "displayName": "Get help, report bugs and send feedback",
+      "source": "hub",
+      "path": "skills/dragonwing-get-help",
+      "docPath": "skills/dragonwing-get-help/SKILL.md",
+      "description": "Find the right docs or forum, point to QRAFT or request a skill the hub doesn't have, and draft a bug report for the repository, project or security team that owns the problem",
+      "audience": [
+        "developers"
+      ],
+      "category": "hub",
+      "tags": [
+        "dragonwing",
+        "hub",
+        "support"
+      ],
+      "profiles": [
+        "base"
+      ],
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "macos",
+          "windows"
+        ]
+      },
+      "version": "0.2"
+    },
+    {
       "name": "dragonwing-export-for-hexagon-npu",
       "displayName": "Export for Hexagon NPU",
       "source": "hub",

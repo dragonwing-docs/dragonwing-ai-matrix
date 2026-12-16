@@ -53,6 +53,34 @@
       ]
     },
     {
+      "name": "dragonwing-get-help",
+      "displayName": "Get help, report bugs and send feedback",
+      "description": "Find the right docs or forum, point to QRAFT or request a skill the hub doesn't have, and draft a bug report for the repository, project or security team that owns the problem",
+      "source": "./",
+      "category": "hub",
+      "tags": [
+        "dragonwing",
+        "hub",
+        "support"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "macos",
+            "windows"
+          ]
+        },
+        "source": "hub",
+        "profiles": [
+          "base"
+        ]
+      },
+      "skills": [
+        "./skills/dragonwing-get-help"
+      ]
+    },
+    {
       "name": "dragonwing-hub-contribute",
       "displayName": "Route Dragonwing skill contributions",
       "description": "Turn your fix to an installed skill into a DCO-signed commit for the repository the skill comes from",

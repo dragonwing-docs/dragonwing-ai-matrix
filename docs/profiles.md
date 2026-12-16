@@ -8,12 +8,13 @@ A profile is a named set of skills and MCP servers for one way of working. Every
 
 **Everyone (baseline)** · any level · board OS: no board required
 
-The baseline every profile includes: pick and install profiles, add MCP servers to your agent, search the Dragonwing, IM SDK and GenieX documentation, and send fixes to a skill back to its repository.
+The baseline every profile includes: pick and install profiles, add MCP servers to your agent, search the Dragonwing, IM SDK and GenieX documentation, find where to get help, report a bug or request a missing skill, and send fixes to a skill back to its repository.
 
 **Choose it when you want to:**
 
 - Ask an agent questions about the Dragonwing, IM SDK or GenieX documentation
 - Install, update or switch Dragonwing skills in the agents you use
+- Find where to get help, report a bug or request a skill the hub doesn't have
 - Send a fix to a skill back to the repository it comes from
 
 **Not for:** Board-specific build, flash or bring-up work — add a device profile for that.
@@ -33,6 +34,7 @@ The baseline every profile includes: pick and install profiles, add MCP servers 
 - `dragonwing-hub-install` — Pick the right profile for your board OS, host OS and goal, then install it into the agents you use (Linux, macOS, Windows; source `hub`)
 - `dragonwing-hub-contribute` — Turn your fix to an installed skill into a DCO-signed commit for the repository the skill comes from (Linux, macOS, Windows; source `hub`)
 - `dragonwing-mcp-install` — Add a cataloged Dragonwing MCP server to Claude, Codex, Cursor, VS Code, omp or a project config (Linux, macOS, Windows; source `hub`)
+- `dragonwing-get-help` — Find the right docs or forum, point to QRAFT or request a skill the hub doesn't have, and draft a bug report for the repository, project or security team that owns the… (Linux, macOS, Windows; source `hub`)
 
 **MCP servers added by this profile:**
 
@@ -40,7 +42,7 @@ The baseline every profile includes: pick and install profiles, add MCP servers 
 - `imsdk-docs` — Qualcomm IM SDK Documentation (`https://imsdkdocs.qualcomm.com/mcp`)
 - `geniex-docs` — Qualcomm AI Hub GenieX Documentation (`https://geniex.aihub.qualcomm.com/mcp`)
 
-**Effective on Linux:** 3 skills, 3 MCP servers.
+**Effective on Linux:** 4 skills, 3 MCP servers.
 
 ## `ubuntu`
 
@@ -77,7 +79,7 @@ Inherits: `base`
 - `dragonwing-ubuntu-board-setup` — After flashing Canonical Ubuntu on an IQ-9075 or IQ-8275 EVK, fetch install_ppa_pkgs.sh unmodified from the Dragonwing docs page "Install Required Software Packages",… (Linux, macOS, Windows; source `hub`)
 - `dragonwing-ubuntu-production-image` — Going to production on Canonical Ubuntu: customize the docs' prebuilt IQ-9075 or IQ-8275 image in a chroot with the required Qualcomm packages and your application, en… (Linux, macOS, Windows; source `hub`)
 
-**Effective on Linux:** 5 skills, 3 MCP servers.
+**Effective on Linux:** 6 skills, 3 MCP servers.
 
 ## `qualcomm-linux`
 
@@ -121,7 +123,7 @@ Inherits: `base`
 - `qcom-kernel-platform-backport` — Backport upstream board/platform enablement into the qualcomm-linux LTS kernel branch, with local and hardware validation (Linux; source `qcom-linux-skills`)
 - `qcom-yocto-lava-ci-report` — Report on CI/CD health for a meta-qcom family layer: sweep a window of LAVA jobs and GitHub Actions runs into an HTML failure report with follow-up suggestions by owner (Linux; source `qcom-linux-skills`)
 
-**Effective on Linux:** 15 skills, 3 MCP servers.
+**Effective on Linux:** 16 skills, 3 MCP servers.
 
 ## `board-bringup`
 
@@ -156,7 +158,7 @@ Inherits: `base`
 - `qcom-boot-validate` — Validate that a board boots to a working login shell over the serial console (Linux; source `qcom-linux-skills`)
 - `qcom-device-info` — Identify a booted Qualcomm Linux target: SoC/board/OS, firmware versions and build provenance (Linux; source `qcom-linux-skills`)
 
-**Effective on Linux:** 7 skills, 3 MCP servers.
+**Effective on Linux:** 8 skills, 3 MCP servers.
 
 ## `debian`
 
@@ -189,7 +191,7 @@ Inherits: `base`
 - `qcom-deb-build-image` — Build a Qualcomm Linux Debian (trixie) image from qcom-deb-images with debos (Linux; source `qcom-linux-skills`)
 - `qcom-deb-flash-boot` — Flash a Qualcomm Linux Debian image over EDL/QDL, write an SD card, or boot it under QEMU (Linux, macOS; source `qcom-linux-skills`)
 
-**Effective on Linux:** 5 skills, 3 MCP servers.
+**Effective on Linux:** 6 skills, 3 MCP servers.
 
 ## `imsdk`
 
@@ -223,7 +225,7 @@ Inherits: `base`
 - `qimsdk-python-app-builder` — Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package. (Linux, Windows; source `imsdk-skills`)
 - `qimsdk-deploy` — Deploy, build, run, and retrieve QIM SDK GStreamer C apps, gst-launch pipelines, QIM SDK C++ apps, and Python qimsdk apps on Qualcomm Linux devices, and cross-compile… (Linux, macOS, Windows; source `imsdk-skills`)
 
-**Effective on Linux:** 7 skills, 3 MCP servers.
+**Effective on Linux:** 8 skills, 3 MCP servers.
 
 ## `ml`
 
@@ -256,7 +258,7 @@ Inherits: `base`
 
 - `dragonwing-export-for-hexagon-npu` — Export, quantize, compile, run and benchmark a model on the Qualcomm Hexagon NPU (HTP): check an LLM fits the board first, export to static ONNX, compile with local QA… (Linux, macOS, Windows; source `hub`)
 
-**Effective on Linux:** 4 skills, 3 MCP servers.
+**Effective on Linux:** 5 skills, 3 MCP servers.
 
 ## `ide`
 
@@ -291,4 +293,4 @@ Inherits: `base`
 
 - `qualcomm-ide` — QVSCE (Qualcomm VS Code extension) (`http://127.0.0.1:3100/mcp`)
 
-**Effective on Linux:** 3 skills, 4 MCP servers.
+**Effective on Linux:** 4 skills, 4 MCP servers.
