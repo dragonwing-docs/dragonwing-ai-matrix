@@ -766,7 +766,7 @@
     {
       "name": "qimsdk-cpp-app-builder",
       "displayName": "QIM SDK C++ App Builder",
-      "description": "Build QIM SDK C++ applications and AI or multimedia pipelines using documented SDK APIs.",
+      "description": "Build QIM SDK C++ AI and multimedia applications using documented APIs and self-contained platform guidance.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
@@ -861,7 +861,7 @@
     {
       "name": "qimsdk-gstreamer-app-builder",
       "displayName": "QIM SDK GStreamer App Builder",
-      "description": "Build, debug, and package QIM SDK GStreamer native pipelines and C applications for AI and multimedia workflows.",
+      "description": "Build, debug, and package QIM SDK GStreamer pipelines and C applications with self-contained upstream QLI guidance.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
@@ -908,9 +908,58 @@
       }
     },
     {
+      "name": "qimsdk-model-onboarding",
+      "displayName": "QIM SDK Model Onboarding",
+      "description": "Onboard an already-acquired AI model to QIM SDK by measuring its real input and output tensor signature and generating custom qtimlvconverter preprocessing and qtimlpostprocess postprocessing artifacts. Does not acquire, convert, or quantize models, or build full application pipelines.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",
+        "path": "skills/qimsdk-model-onboarding",
+        "ref": "main"
+      },
+      "category": "devtools",
+      "tags": [
+        "qimsdk",
+        "ai",
+        "model-onboarding",
+        "preprocess",
+        "postprocess"
+      ],
+      "metadata": {
+        "compatibility": {
+          "hostOs": [
+            "linux",
+            "windows"
+          ],
+          "targetOs": [
+            {
+              "os": "qualcomm_linux",
+              "variant": "qualcomm-linux-proprietary",
+              "minVersion": "qli-2.0"
+            }
+          ],
+          "devkits": [
+            "qcs6490-rb3gen2-vision-kit",
+            "qcs6490-rb3gen2-core-kit",
+            "qcs6490-rb3gen2-vision-lite-kit",
+            "qcs9075-iq-9075-evk",
+            "qcs8275-iq-8275-evk-pro"
+          ],
+          "sdks": [
+            {
+              "id": "QIMPSDK ARMv8a",
+              "minVersion": "qli-2.0"
+            }
+          ]
+        },
+        "source": "imsdk-skills",
+        "profiles": []
+      }
+    },
+    {
       "name": "qimsdk-python-app-builder",
       "displayName": "QIM SDK Python App Builder",
-      "description": "Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package.",
+      "description": "Build QIM SDK Python AI and multimedia applications with self-contained platform guidance.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/qualcomm/qimsdk-agentic-skills.git",

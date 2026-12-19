@@ -30,6 +30,7 @@ A fix to a skill goes to the repository the skill comes from. Changes to the cat
 | `qimsdk-cpp-app-builder` | `imsdk-skills` | `qualcomm/qimsdk-agentic-skills` | `pull request` |
 | `qimsdk-deploy` | `imsdk-skills` | `qualcomm/qimsdk-agentic-skills` | `pull request` |
 | `qimsdk-gstreamer-app-builder` | `imsdk-skills` | `qualcomm/qimsdk-agentic-skills` | `pull request` |
+| `qimsdk-model-onboarding` | `imsdk-skills` | `qualcomm/qimsdk-agentic-skills` | `pull request` |
 | `qimsdk-python-app-builder` | `imsdk-skills` | `qualcomm/qimsdk-agentic-skills` | `pull request` |
 
 | MCP server | Source | Install skill |

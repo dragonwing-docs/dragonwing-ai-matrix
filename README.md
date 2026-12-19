@@ -2,7 +2,7 @@
 
 **Agent skills and MCP servers that help your coding agent build, flash and develop on Qualcomm Dragonwing boards, from whatever OS you work on.**
 
-25 skills from 3 repositories · 4 MCP servers · 8 ready-made profiles
+26 skills from 3 repositories · 4 MCP servers · 8 ready-made profiles
 
 Made for developers and small teams building on Qualcomm hardware. Pick a profile for the OS your board runs, and one command links the matching skills into the agent you already use: Claude Code, Codex, Cursor or omp. Skills come straight from the Qualcomm repositories that maintain them, so re-running the installer brings you the latest fixes. It works alongside QVSCE and QRAFT.
 
@@ -111,14 +111,15 @@ What the board runs never filters the install, because one machine manages many 
 </details>
 
 <details>
-<summary><strong>QIM SDK Agentic Skills</strong> (4 skills)</summary>
+<summary><strong>QIM SDK Agentic Skills</strong> (5 skills)</summary>
 
 | Skill | What it does | Host OS | Board OS | Profiles |
 |---|---|---|---|---|
-| [`qimsdk-cpp-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-cpp-app-builder) | Build QIM SDK C++ applications and AI or multimedia pipelines using documented SDK APIs. | Linux, Windows | Qualcomm Linux | `imsdk` |
+| [`qimsdk-cpp-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-cpp-app-builder) | Build QIM SDK C++ AI and multimedia applications using documented APIs and self-contained platform guidance. | Linux, Windows | Qualcomm Linux | `imsdk` |
 | [`qimsdk-deploy`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-deploy) | Deploy, build, run, and retrieve QIM SDK GStreamer C apps, gst-launch pipelines, QIM SDK C++ apps, and Python qimsdk apps on Qualcomm Linux devices, and cros… | Linux, macOS, Windows | Qualcomm Linux / Ubuntu | `imsdk` |
-| [`qimsdk-gstreamer-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-gstreamer-app-builder) | Build, debug, and package QIM SDK GStreamer native pipelines and C applications for AI and multimedia workflows. | Linux, Windows | Qualcomm Linux | `imsdk` |
-| [`qimsdk-python-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-python-app-builder) | Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package. | Linux, Windows | Qualcomm Linux | `imsdk` |
+| [`qimsdk-gstreamer-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-gstreamer-app-builder) | Build, debug, and package QIM SDK GStreamer pipelines and C applications with self-contained upstream QLI guidance. | Linux, Windows | Qualcomm Linux | `imsdk` |
+| [`qimsdk-model-onboarding`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-model-onboarding) | Onboard an already-acquired AI model to QIM SDK by measuring its real input and output tensor signature and generating custom qtimlvconverter preprocessing a… | Linux, Windows | Qualcomm Linux |  |
+| [`qimsdk-python-app-builder`](https://github.com/qualcomm/qimsdk-agentic-skills/tree/main/skills/qimsdk-python-app-builder) | Build QIM SDK Python AI and multimedia applications with self-contained platform guidance. | Linux, Windows | Qualcomm Linux | `imsdk` |
 
 </details>
 

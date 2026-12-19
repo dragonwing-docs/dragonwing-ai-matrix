@@ -220,9 +220,9 @@ Inherits: `base`
 
 **Skills added by this profile:**
 
-- `qimsdk-cpp-app-builder` — Build QIM SDK C++ applications and AI or multimedia pipelines using documented SDK APIs. (Linux, Windows; source `imsdk-skills`)
-- `qimsdk-gstreamer-app-builder` — Build, debug, and package QIM SDK GStreamer native pipelines and C applications for AI and multimedia workflows. (Linux, Windows; source `imsdk-skills`)
-- `qimsdk-python-app-builder` — Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package. (Linux, Windows; source `imsdk-skills`)
+- `qimsdk-cpp-app-builder` — Build QIM SDK C++ AI and multimedia applications using documented APIs and self-contained platform guidance. (Linux, Windows; source `imsdk-skills`)
+- `qimsdk-gstreamer-app-builder` — Build, debug, and package QIM SDK GStreamer pipelines and C applications with self-contained upstream QLI guidance. (Linux, Windows; source `imsdk-skills`)
+- `qimsdk-python-app-builder` — Build QIM SDK Python AI and multimedia applications with self-contained platform guidance. (Linux, Windows; source `imsdk-skills`)
 - `qimsdk-deploy` — Deploy, build, run, and retrieve QIM SDK GStreamer C apps, gst-launch pipelines, QIM SDK C++ apps, and Python qimsdk apps on Qualcomm Linux devices, and cross-compile… (Linux, macOS, Windows; source `imsdk-skills`)
 
 **Effective on Linux:** 8 skills, 3 MCP servers.

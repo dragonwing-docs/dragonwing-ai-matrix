@@ -611,7 +611,7 @@
       "source": "imsdk-skills",
       "path": "skills/qimsdk-cpp-app-builder",
       "docPath": "skills/qimsdk-cpp-app-builder/SKILL.md",
-      "description": "Build QIM SDK C++ applications and AI or multimedia pipelines using documented SDK APIs.",
+      "description": "Build QIM SDK C++ AI and multimedia applications using documented APIs and self-contained platform guidance.",
       "audience": [
         "developers"
       ],
@@ -650,7 +650,7 @@
           }
         ]
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "triggers": [
         {
           "action": "suggest-install",
@@ -664,7 +664,7 @@
       "source": "imsdk-skills",
       "path": "skills/qimsdk-gstreamer-app-builder",
       "docPath": "skills/qimsdk-gstreamer-app-builder/SKILL.md",
-      "description": "Build, debug, and package QIM SDK GStreamer native pipelines and C applications for AI and multimedia workflows.",
+      "description": "Build, debug, and package QIM SDK GStreamer pipelines and C applications with self-contained upstream QLI guidance.",
       "audience": [
         "developers"
       ],
@@ -703,7 +703,7 @@
           }
         ]
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "triggers": [
         {
           "action": "suggest-install",
@@ -717,7 +717,7 @@
       "source": "imsdk-skills",
       "path": "skills/qimsdk-python-app-builder",
       "docPath": "skills/qimsdk-python-app-builder/SKILL.md",
-      "description": "Build QIM SDK Python applications and AI or multimedia pipelines using the qimsdk package.",
+      "description": "Build QIM SDK Python AI and multimedia applications with self-contained platform guidance.",
       "audience": [
         "developers"
       ],
@@ -755,7 +755,7 @@
           }
         ]
       },
-      "version": "1.1.0",
+      "version": "1.2.0",
       "triggers": [
         {
           "action": "suggest-install",
@@ -938,6 +938,59 @@
         ]
       },
       "version": "0.2"
+    },
+    {
+      "name": "qimsdk-model-onboarding",
+      "displayName": "QIM SDK Model Onboarding",
+      "source": "imsdk-skills",
+      "path": "skills/qimsdk-model-onboarding",
+      "docPath": "skills/qimsdk-model-onboarding/SKILL.md",
+      "description": "Onboard an already-acquired AI model to QIM SDK by measuring its real input and output tensor signature and generating custom qtimlvconverter preprocessing and qtimlpostprocess postprocessing artifacts. Does not acquire, convert, or quantize models, or build full application pipelines.",
+      "audience": [
+        "developers"
+      ],
+      "category": "devtools",
+      "tags": [
+        "qimsdk",
+        "ai",
+        "model-onboarding",
+        "preprocess",
+        "postprocess"
+      ],
+      "profiles": [],
+      "compatibility": {
+        "hostOs": [
+          "linux",
+          "windows"
+        ],
+        "targetOs": [
+          {
+            "os": "qualcomm_linux",
+            "variant": "qualcomm-linux-proprietary",
+            "minVersion": "qli-2.0"
+          }
+        ],
+        "devkits": [
+          "qcs6490-rb3gen2-vision-kit",
+          "qcs6490-rb3gen2-core-kit",
+          "qcs6490-rb3gen2-vision-lite-kit",
+          "qcs9075-iq-9075-evk",
+          "qcs8275-iq-8275-evk-pro"
+        ],
+        "sdks": [
+          {
+            "id": "QIMPSDK ARMv8a",
+            "minVersion": "qli-2.0"
+          }
+        ]
+      },
+      "version": "1.2.0",
+      "triggers": [
+        {
+          "action": "suggest-install",
+          "tool": "install_sdk"
+        }
+      ]
     }
   ]
 }
